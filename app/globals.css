@@ -1,26 +1,272 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+/* ------------------------------------------ */
+/* Base Tokens (shared across all themes)     */
+/* ------------------------------------------ */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* base text system */
+  --text-heading: 222 47% 12%;
+  --text-body: 220 18% 20%;
+  --text-muted: 215 15% 40%;
+  --text-soft: 215 12% 55%;
+
+  /* shadows */
+  --shadow: 0px 8px 22px rgba(0, 0, 0, 0.10);
+  --shadow-strong: 0px 14px 35px rgba(0, 0, 0, 0.17);
+
+  /* glows */
+  --glow: 0px 0px 18px hsla(var(--primary), 0.5);
+  --glow-strong: 0px 0px 32px hsla(var(--primary), 0.75);
+
+  /* gradients (default calm) */
+  --gradient-start: hsla(188, 100%, 72%, 0.8);
+  --gradient-mid: hsla(188, 100%, 62%, 0.7);
+  --gradient-end: hsla(160, 80%, 65%, 0.8);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root,
+:root[data-theme="calm-lagoon"] {
+  --background: 188 100% 96%;
+  --foreground: 222 47% 11%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+
+  --muted: 188 65% 90%;
+  --muted-foreground: 215 20% 35%;
+
+  --border: 188 55% 82%;
+  --input: 188 55% 82%;
+
+  --primary: 188 100% 50%;
+  --primary-foreground: 210 40% 98%;
+
+  --secondary: 160 85% 55%;
+  --secondary-foreground: 215 28% 10%;
+
+  --accent: 198 98% 70%;
+  --accent-foreground: 222 47% 11%;
+
+  /* text */
+  --text-heading: 215 40% 15%;
+  --text-muted: 215 15% 42%;
+
+  /* shadow + glow */
+  --shadow: 0px 8px 26px rgba(12, 70, 80, 0.15);
+  --shadow-strong: 0px 14px 38px rgba(12, 70, 80, 0.2);
+  --glow: 0px 0px 20px hsla(188, 100%, 60%, 0.45);
+  --glow-strong: 0px 0px 35px hsla(188, 100%, 60%, 0.65);
+
+  /* gradients */
+  --gradient-start: hsla(188, 100%, 72%, 0.95);
+  --gradient-mid: hsla(188, 90%, 62%, 0.85);
+  --gradient-end: hsla(160, 85%, 65%, 0.9);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root[data-theme="love-blush"] {
+  --background: 335 100% 96%;
+  --foreground: 300 28% 15%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 300 28% 15%;
+
+  --muted: 330 85% 92%;
+  --muted-foreground: 330 38% 35%;
+
+  --border: 330 75% 82%;
+  --input: 330 75% 82%;
+
+  --primary: 340 90% 67%;
+  --secondary: 28 95% 72%;
+  --accent: 265 85% 74%;
+
+  --text-heading: 330 35% 20%;
+  --text-muted: 330 20% 40%;
+
+  --shadow: 0px 8px 26px rgba(220, 70, 120, 0.15);
+  --shadow-strong: 0px 18px 42px rgba(220, 70, 120, 0.22);
+
+  --glow: 0px 0px 22px hsla(340, 90%, 67%, 0.45);
+  --glow-strong: 0px 0px 38px hsla(340, 90%, 67%, 0.7);
+
+  --gradient-start: hsla(340, 90%, 72%, 0.95);
+  --gradient-mid: hsla(28, 95%, 72%, 0.9);
+  --gradient-end: hsla(265, 85%, 74%, 0.9);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+:root[data-theme="friendship-bloom"] {
+  --background: 205 100% 96%;
+  --foreground: 230 35% 12%;
+
+  --primary: 210 95% 60%;
+  --secondary: 149 78% 55%;
+  --accent: 45 95% 68%;
+
+  --text-heading: 220 40% 14%;
+  --text-muted: 220 20% 42%;
+
+  --shadow: 0 8px 24px rgba(40, 120, 220, 0.15);
+  --shadow-strong: 0 18px 40px rgba(40, 120, 220, 0.2);
+
+  --glow: 0 0 20px hsla(210, 95%, 60%, 0.5);
+  --glow-strong: 0 0 35px hsla(210, 95%, 60%, 0.7);
+
+  --gradient-start: hsla(210, 90%, 72%, 0.9);
+  --gradient-mid: hsla(149, 75%, 62%, 0.9);
+  --gradient-end: hsla(45, 95%, 68%, 0.9);
+}
+
+:root[data-theme="chill-mist"] {
+  --background: 245 55% 96%;
+
+  --primary: 260 80% 70%;
+  --secondary: 200 75% 70%;
+  --accent: 280 70% 76%;
+
+  --text-heading: 250 30% 18%;
+  --text-muted: 250 18% 45%;
+
+  --shadow: 0 8px 26px rgba(110, 90, 200, 0.15);
+  --shadow-strong: 0 14px 38px rgba(110, 90, 200, 0.22);
+
+  --glow: 0 0 22px hsla(260, 80%, 70%, 0.4);
+  --glow-strong: 0 0 35px hsla(260, 80%, 70%, 0.65);
+
+  --gradient-start: hsla(260, 80%, 72%, 0.9);
+  --gradient-mid: hsla(200, 75%, 75%, 0.9);
+  --gradient-end: hsla(280, 70%, 76%, 0.9);
+}
+
+:root[data-theme="broken-dusk"] {
+  --background: 258 30% 14%;
+  --foreground: 0 0% 98%;
+
+  --primary: 330 85% 65%; /* neon magenta */
+  --secondary: 265 70% 65%;
+  --accent: 40 90% 65%;
+
+  --card: 255 20% 18%;
+  --text-heading: 0 0% 96%;
+  --text-muted: 260 20% 70%;
+
+  --shadow: 0 8px 26px rgba(180, 60, 200, 0.18);
+  --shadow-strong: 0 14px 38px rgba(180, 60, 200, 0.28);
+
+  --glow: 0 0 25px hsla(330, 85%, 65%, 0.7);
+  --glow-strong: 0 0 45px hsla(330, 85%, 65%, 0.9);
+
+  --gradient-start: hsla(330, 85%, 65%, 0.9);
+  --gradient-mid: hsla(265, 70%, 65%, 0.9);
+  --gradient-end: hsla(40, 90%, 65%, 0.9);
+}
+
+:root[data-theme="chaos-sunset"] {
+  --background: 20 95% 96%;
+  --foreground: 20 40% 15%;
+
+  --primary: 18 90% 60%;   /* deep orange */
+  --secondary: 285 70% 65%; /* purple */
+  --accent: 330 85% 70%;   /* magenta */
+
+  --text-heading: 20 45% 18%;
+  --text-muted: 20 25% 40%;
+
+  --shadow: 0px 8px 26px rgba(240, 120, 40, 0.18);
+  --shadow-strong: 0px 14px 38px rgba(240, 120, 40, 0.28);
+
+  --glow: 0 0 22px hsla(18, 90%, 60%, 0.45);
+  --glow-strong: 0 0 35px hsla(18, 90%, 60%, 0.7);
+
+  --gradient-start: hsla(18, 90%, 72%, 0.95);
+  --gradient-mid: hsla(285, 70%, 65%, 0.9);
+  --gradient-end: hsla(330, 85%, 70%, 0.9);
+}
+
+:root[data-theme="focus-slate"] {
+  --background: 220 20% 95%;
+  --foreground: 220 30% 12%;
+
+  --primary: 220 70% 55%;
+  --secondary: 215 25% 55%;
+  --accent: 200 40% 65%;
+
+  --text-heading: 220 45% 18%;
+  --text-muted: 220 20% 40%;
+
+  --shadow: 0px 8px 26px rgba(60, 70, 90, 0.18);
+  --shadow-strong: 0px 14px 38px rgba(60, 70, 90, 0.28);
+
+  --glow: 0 0 20px hsla(220, 70%, 55%, 0.45);
+  --glow-strong: 0 0 34px hsla(220, 70%, 55%, 0.65);
+
+  --gradient-start: hsla(220, 80%, 70%, 0.9);
+  --gradient-mid: hsla(215, 30%, 60%, 0.9);
+  --gradient-end: hsla(200, 40%, 65%, 0.9);
+}
+
+:root[data-theme="cozy-coffee"] {
+  --background: 30 55% 92%;
+  --foreground: 25 30% 15%;
+
+  --primary: 25 60% 45%;
+  --secondary: 30 70% 55%;
+  --accent: 20 70% 60%;
+
+  --text-heading: 25 45% 18%;
+  --text-muted: 25 20% 40%;
+
+  --shadow: 0 8px 26px rgba(120, 75, 40, 0.24);
+  --shadow-strong: 0 14px 38px rgba(120, 75, 40, 0.32);
+
+  --glow: 0 0 22px hsla(30, 60%, 45%, 0.35);
+  --glow-strong: 0 0 35px hsla(30, 60%, 45%, 0.55);
+
+  --gradient-start: hsla(30, 70%, 60%, 0.9);
+  --gradient-mid: hsla(25, 60%, 45%, 0.9);
+  --gradient-end: hsla(20, 70%, 60%, 0.9);
+}
+
+:root[data-theme="gamer-neon"] {
+  --background: 240 25% 10%;
+  --foreground: 0 0% 98%;
+
+  --primary: 180 95% 55%; /* neon cyan */
+  --secondary: 300 90% 68%; /* neon magenta */
+  --accent: 50 95% 60%; /* neon gold */
+
+  --text-heading: 0 0% 98%;
+  --text-muted: 220 10% 70%;
+
+  --shadow: 0 0 22px rgba(0, 255, 200, 0.4);
+  --shadow-strong: 0 0 40px rgba(255, 0, 200, 0.4);
+
+  --glow: 0 0 24px hsla(180, 95%, 55%, 0.7);
+  --glow-strong: 0 0 40px hsla(180, 95%, 55%, 0.9);
+
+  --gradient-start: hsla(180, 95%, 55%, 0.9);
+  --gradient-mid: hsla(300, 90%, 68%, 0.9);
+  --gradient-end: hsla(50, 95%, 60%, 0.9);
+}
+
+:root[data-theme="minimal-cloud"] {
+  --background: 210 40% 98%;
+  --foreground: 220 20% 15%;
+
+  --primary: 210 70% 55%;
+  --secondary: 220 25% 65%;
+  --accent: 200 60% 75%;
+
+  --text-heading: 220 33% 20%;
+  --text-muted: 220 15% 42%;
+
+  --shadow: 0px 8px 22px rgba(0, 0, 0, 0.09);
+  --shadow-strong: 0px 18px 35px rgba(0, 0, 0, 0.14);
+
+  --glow: 0 0 18px hsla(210, 70%, 55%, 0.3);
+  --glow-strong: 0 0 30px hsla(210, 70%, 55%, 0.5);
+
+  --gradient-start: hsla(210, 70%, 65%, 0.9);
+  --gradient-mid: hsla(220, 25%, 70%, 0.9);
+  --gradient-end: hsla(200, 60%, 75%, 0.9);
 }
